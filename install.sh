@@ -9,7 +9,7 @@ BACKUP_DIR="$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
 TARGETS=(
     ".config/btop" ".config/hypr" ".config/kitty" ".config/nvim"
     ".config/swaync" ".config/walker" ".config/waybar"
-    ".config/tmux.conf" ".vimrc"
+    ".tmux.conf" ".vimrc"
 )
 
 info() { printf '[INFO] %s\n' "$*"; }
