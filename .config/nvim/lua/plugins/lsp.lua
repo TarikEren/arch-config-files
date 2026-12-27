@@ -20,6 +20,18 @@ return {
           return true -- Return true so LazyVim does not run its broken default hook
         end,
       },
+      servers = {
+        qmlls = {
+          cmd = {
+            "/usr/bin/qmlls6",
+            -- Force-inject the system QML paths directly into the LSP engine
+            "-I",
+            "/usr/lib/qt6/qml",
+            "-I",
+            "/usr/local/lib/qt6/qml",
+          },
+        },
+      },
     },
   },
 }
