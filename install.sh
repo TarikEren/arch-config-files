@@ -1,15 +1,14 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-CONFIG_ROOT="$HOME/.config"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BACKUP_DIR="$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
 
 # target (relative to $HOME) -> managed paths
 TARGETS=(
     ".config/btop" ".config/hypr" ".config/kitty" ".config/nvim"
-    ".config/swaync" ".config/walker" ".config/waybar"
-    ".tmux.conf" ".vimrc"
+    ".config/quickshell" ".config/swaync" ".config/walker" ".config/waybar"
+    ".bashrc" ".tmux.conf" ".vimrc"
 )
 
 info() { printf '[INFO] %s\n' "$*"; }
@@ -20,9 +19,17 @@ backup_if_needed() {
     local dest="$HOME/$rel"
     local src="$SCRIPT_DIR/$rel"
 
+    # Nothing to stow for this target, or nothing in the way
+    [ -e "$src" ] || return 0
     [ -e "$dest" ] || [ -L "$dest" ] || return 0
 
     if [ -L "$dest" ] && [ "$(readlink -f "$dest")" = "$(realpath -m "$src")" ]; then
+        # Stow only recognises relative links as its own, so let it recreate absolute ones
+        if [[ "$(readlink "$dest")" = /* ]]; then
+            info "$rel is an absolute link. Relinking..."
+            rm "$dest"
+            return 0
+        fi
         info "$rel already stowed. Skipping..."
         return 0
     fi
@@ -38,6 +45,8 @@ if ! command -v stow &>/dev/null; then
 fi
 
 info "Started installation"
+# Without this, stow would link the whole ~/.config into the repo on a fresh system
+mkdir -p "$HOME/.config"
 for t in "${TARGETS[@]}"; do
     backup_if_needed "$t"
 done

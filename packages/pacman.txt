@@ -1,0 +1,55 @@
+# Official repo packages, one per line. Lines starting with # are ignored.
+
+# Dotfiles
+git
+stow
+
+# Hyprland
+hyprland
+hyprlock
+hyprpaper
+hypridle
+hyprshot
+hyprpolkitagent
+xdg-desktop-portal-hyprland
+
+# Bar and notifications
+waybar
+swaync
+libnotify
+
+# Terminal
+kitty
+tmux
+neovim
+btop
+gdu
+ripgrep
+tree-sitter-cli
+
+# Media, brightness, network and bluetooth
+playerctl
+pavucontrol
+brightnessctl
+impala
+bluetui
+
+# Files
+thunar
+thunar-volman
+gvfs
+tumbler
+xdg-user-dirs
+zip
+unzip
+unrar
+
+# Fonts
+ttf-jetbrains-mono-nerd
+
+# Applications and runtimes
+firefox
+libreoffice-fresh
+nodejs
+npm
+python

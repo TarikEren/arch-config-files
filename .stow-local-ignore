@@ -1,2 +1,5 @@
 install.sh
 README.md
+\.git
+\.gitignore
+packages
