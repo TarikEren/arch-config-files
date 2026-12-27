@@ -1,5 +1,6 @@
 local mainMod = "SUPER"
-local terminal = "kitty"
+-- Keep kitty's errors, it sometimes dies after suspend without leaving a trace
+local terminal = "sh -c 'exec kitty 2>>$HOME/.cache/kitty-errors.log'"
 local fileManager = "thunar"
 local menu = "walker"
 local lockMenu = "hyprlock"
