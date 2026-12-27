@@ -10,7 +10,8 @@ alias grep='grep --color=auto'
 PS1='[\u@\h \W]\$ '
 
 # Brew
-eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv bash)"
+[ -x /home/linuxbrew/.linuxbrew/bin/brew ] && eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv bash)"
 
 # opencode
-export PATH=/home/eren/.opencode/bin:$PATH
+export PATH=$HOME/.opencode/bin:$PATH
+alias cppforge='~/.local/bin/cppforge'
