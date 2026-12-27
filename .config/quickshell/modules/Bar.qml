@@ -45,6 +45,7 @@ PanelWindow {
         Hardware {}
         Widgets.VolumeWidget {}
         Widgets.NetworkWidget {}
+        Widgets.NotificationButton {}
         Tray {
             showBackground: false
         }

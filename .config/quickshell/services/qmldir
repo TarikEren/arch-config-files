@@ -1,3 +1,4 @@
 singleton CPU CPU.qml
 singleton Disk Disk.qml
 singleton Memory Memory.qml
+singleton Notifications Notifications.qml

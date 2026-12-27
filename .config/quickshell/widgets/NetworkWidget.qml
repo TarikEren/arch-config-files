@@ -9,6 +9,15 @@ BarItem {
     readonly property var wifi: connected.find(d => d.type === DeviceType.Wifi)
     readonly property var wifiNetwork: wifi ? wifi.networks.values.find(n => n.connected) : null
 
+    tooltip: {
+        if (connected.length === 0)
+            return "Disconnected";
+        return connected.map(d => {
+            if (d.type === DeviceType.Wired)
+                return `${d.name}: ${d.linkSpeed} Mbit/s`;
+            return `${d.name}: ${wifiNetwork ? wifiNetwork.name : "Wi-Fi"}`;
+        }).join("\n");
+    }
     textColor: connected.length > 0 ? Theme.fg : Theme.critical
     text: {
         if (wired)

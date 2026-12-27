@@ -10,9 +10,12 @@ Rectangle {
     property alias text: label.text
     property alias textColor: label.color
     property alias textSize: label.font.pixelSize
+    property string tooltip: ""
     property bool interactive: false
+    readonly property alias hovered: hover.hovered
 
     signal clicked
+    signal rightClicked
     signal scrolled(int steps)
 
     implicitWidth: label.implicitWidth + Theme.padding * 2
@@ -24,14 +27,33 @@ Rectangle {
         anchors.centerIn: parent
     }
 
+    HoverHandler {
+        id: hover
+    }
+
+    Tooltip {
+        target: root
+        shown: root.hovered && root.tooltip !== ""
+
+        Label {
+            text: root.tooltip
+        }
+    }
+
     MouseArea {
         // Touchpads send many small deltas. One wheel notch is 120
         property int pending: 0
 
         anchors.fill: parent
         enabled: root.interactive
+        acceptedButtons: Qt.LeftButton | Qt.RightButton
         cursorShape: Qt.PointingHandCursor
-        onClicked: root.clicked()
+        onClicked: event => {
+            if (event.button === Qt.RightButton)
+                root.rightClicked();
+            else
+                root.clicked();
+        }
         onWheel: event => {
             pending += event.angleDelta.y;
             const steps = Math.trunc(pending / 120);

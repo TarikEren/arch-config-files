@@ -14,6 +14,7 @@ BarItem {
     visible: !!audio
     interactive: true
     text: !audio || audio.muted ? "\u{f026}" : percent + "% " + (percent < 50 ? "\u{f027}" : "\u{f028}")
+    tooltip: sink ? sink.description : ""
 
     onClicked: Quickshell.execDetached(["pavucontrol"])
     onScrolled: steps => {

@@ -9,12 +9,14 @@ import Quickshell.Io
 Singleton {
     id: memory
     property string used_percentage: ""
+    property string used_gib: ""
+    property string total_gib: ""
 
     Process {
         id: used_proc
-        command: ["awk", "/MemTotal/ {t=$2} /MemAvailable/ {a=$2} END {printf \"%.1f\", (t-a)/t*100}", "/proc/meminfo"]
+        command: ["awk", "/MemTotal/ {t=$2} /MemAvailable/ {a=$2} END {printf \"%.1f %.1f %.1f\", (t-a)/t*100, (t-a)/1048576, t/1048576}", "/proc/meminfo"]
         stdout: StdioCollector {
-            onStreamFinished: memory.used_percentage = this.text.trim()
+            onStreamFinished: [memory.used_percentage, memory.used_gib, memory.total_gib] = this.text.trim().split(" ")
         }
     }
 
