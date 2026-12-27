@@ -15,3 +15,4 @@ PS1='[\u@\h \W]\$ '
 # opencode
 export PATH=$HOME/.opencode/bin:$PATH
 alias cppforge='~/.local/bin/cppforge'
+[ -f ~/.bashrc.local ] && . ~/.bashrc.local
