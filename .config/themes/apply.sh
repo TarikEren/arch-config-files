@@ -12,6 +12,23 @@ base() {
     printf '%s%s%s' "${!r}" "${!g}" "${!b}"
 }
 
+# reload <program> <signal>: asks the running ones to reload. A program that is still
+# starting doesn't handle the signal yet and would be killed by it, so skip those.
+# They read the new colours anyway.
+reload() {
+    local pid key value mask bit
+    bit=$(($(kill -l "$2") - 1))
+    for pid in $(pgrep -u "$USER" -x "$1"); do
+        mask=0
+        while read -r key value; do
+            case "$key" in SigBlk: | SigCgt:) mask=$((mask | 16#$value)) ;; esac
+        done 2>/dev/null <"/proc/$pid/status" || continue
+        if ((mask >> bit & 1)); then
+            kill -s "$2" "$pid" 2>/dev/null || true
+        fi
+    done
+}
+
 mkdir -p "$OUT"
 
 # Quickshell. Watches the file by itself, so swap in the finished file
@@ -54,7 +71,60 @@ color13 #$(base 0E)
 color14 #$(base 0C)
 color15 #$(base 07)
 EOF
-pkill -USR1 -u "$USER" -x kitty || true
+reload kitty USR1
+
+# Btop. Reloads its config and theme on SIGUSR2
+{
+    # theme <base> <name>...
+    theme() {
+        local color name
+        color="$(base "$1")"
+        shift
+        for name in "$@"; do
+            printf 'theme[%s]="#%s"\n' "$name" "$color"
+        done
+    }
+    theme 00 main_bg
+    theme 02 meter_bg selected_bg cpu_box mem_box net_box proc_box div_line
+    theme 03 inactive_fg
+    theme 05 main_fg title graph_text
+    theme 08 hi_fg
+    theme 0A selected_fg
+    theme 0B proc_misc
+    # Graphs, from good to bad
+    theme 0B temp_start cpu_start used_start process_start free_end available_end
+    theme 0A temp_mid cpu_mid used_mid process_mid free_mid available_mid
+    theme 08 temp_end cpu_end used_end process_end free_start available_start
+    # Graphs where a high value isn't bad
+    theme 0D cached_start download_start
+    theme 0C cached_mid download_mid
+    theme 0B cached_end download_end
+    theme 0E upload_start
+    theme 09 upload_mid
+    theme 0A upload_end
+} >"$OUT/btop.theme"
+reload btop USR2
+
+# Swaync. Imported by its style.css
+cat >"$OUT/swaync.css" <<EOF
+:root {
+    --cc-bg: #$(base 00);
+    --noti-border-color: #$(base 02);
+    --noti-bg: #$(base 01);
+    --noti-bg-darker: #$(base 00);
+    --noti-bg-hover: #$(base 02);
+    --noti-bg-focus: #$(base 02);
+    --noti-close-bg: #$(base 02);
+    --noti-close-bg-hover: #$(base 03);
+    --text-color: #$(base 05);
+    --text-color-disabled: #$(base 03);
+    --bg-selected: #$(base 02);
+    --noti-critical: #$(base 08);
+}
+EOF
+if pgrep -u "$USER" -x swaync >/dev/null; then
+    timeout 5 swaync-client -rs >/dev/null || true
+fi
 
 # Hyprland. Only sets the borders, a full reload would also reset the monitors
 cat >"$OUT/hyprland.lua" <<EOF
