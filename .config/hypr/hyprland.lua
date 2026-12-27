@@ -72,6 +72,11 @@ hl.config({
 	misc = {
 		force_default_wallpaper = 0,
 		disable_hyprland_logo = true,
+		-- Wake the screen on input even if hypridle fails to do it
+		key_press_enables_dpms = true,
+		mouse_move_enables_dpms = true,
+		-- Let a new hyprlock take over if the running one crashes
+		allow_session_lock_restore = true,
 	},
 	animations = {
 		enabled = true,
@@ -151,7 +156,7 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("hyprpaper")
 	hl.exec_cmd("thunar --daemon")
 	hl.exec_cmd("systemctl --user start hyprpolkitagent")
-	-- hl.exec_cmd("hypridle")
+	hl.exec_cmd("hypridle")
 	hl.exec_cmd("elephant")
 	hl.exec_cmd("walker --gapplication-service")
 end)
