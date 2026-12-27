@@ -1,0 +1,21 @@
+system: "base16"
+name: "Dracula"
+author: "Based on Dracula by clach04 (https://github.com/clach04)"
+variant: "dark"
+palette:
+  base00: "#282a36" # background
+  base01: "#21222c" # darker background
+  base02: "#44475a" # selection, hover, borders
+  base03: "#6272a4" # muted text
+  base04: "#9ea8c7" # secondary text
+  base05: "#f8f8f2" # main text
+  base06: "#f8f8f2" # brighter text
+  base07: "#ffffff" # brightest text
+  base08: "#ff5555" # red, critical
+  base09: "#ffb86c" # orange
+  base0A: "#f1fa8c" # yellow
+  base0B: "#50fa7b" # green
+  base0C: "#8be9fd" # aqua
+  base0D: "#bd93f9" # purple, accent
+  base0E: "#ff79c6" # pink
+  base0F: "#993333" # extra

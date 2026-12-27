@@ -8,6 +8,7 @@ BACKUP_DIR="$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
 TARGETS=(
     ".config/btop" ".config/hypr" ".config/kitty" ".config/nvim"
     ".config/quickshell" ".config/swaync" ".config/walker" ".config/waybar"
+    ".config/themes" ".config/tinted-theming"
     ".bashrc" ".tmux.conf" ".vimrc"
 )
 
@@ -53,6 +54,14 @@ done
 
 stow -d "$SCRIPT_DIR" -t "$HOME" .
 info "Stowed configs"
+
+# Tinty only looks for own themes in its data directory
+TINTY_SCHEMES="$HOME/.local/share/tinted-theming/tinty/custom-schemes"
+if [ ! -e "$TINTY_SCHEMES" ]; then
+    mkdir -p "$(dirname "$TINTY_SCHEMES")"
+    ln -sfn "$HOME/.config/themes" "$TINTY_SCHEMES"
+    info "Linked own themes for tinty"
+fi
 
 if [ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]; then
     info "Reloading Hyprland..."

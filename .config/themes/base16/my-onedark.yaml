@@ -1,0 +1,21 @@
+system: "base16"
+name: "Onedark"
+author: "Based on OneDark by Lalit Magant (http://github.com/tilal6991)"
+variant: "dark"
+palette:
+  base00: "#282c34" # background
+  base01: "#353b45" # lighter background
+  base02: "#3e4451" # selection, hover, borders
+  base03: "#7f848e" # muted text, lighter than the original to stay readable
+  base04: "#9da5b4" # secondary text
+  base05: "#abb2bf" # main text
+  base06: "#b6bdca" # brighter text
+  base07: "#c8ccd4" # brightest text
+  base08: "#e06c75" # red, critical
+  base09: "#d19a66" # orange
+  base0A: "#e5c07b" # yellow
+  base0B: "#98c379" # green
+  base0C: "#56b6c2" # aqua
+  base0D: "#61afef" # blue, accent
+  base0E: "#c678dd" # purple
+  base0F: "#be5046" # extra

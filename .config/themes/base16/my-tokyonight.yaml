@@ -1,0 +1,21 @@
+system: "base16"
+name: "Tokyonight"
+author: "Based on tokyonight.nvim by folke (https://github.com/folke/tokyonight.nvim)"
+variant: "dark"
+palette:
+  base00: "#1a1b26" # background
+  base01: "#292e42" # lighter background
+  base02: "#3b4261" # selection, hover, borders
+  base03: "#737aa2" # muted text
+  base04: "#a9b1d6" # secondary text
+  base05: "#c0caf5" # main text
+  base06: "#c0caf5" # brighter text
+  base07: "#d5d6db" # brightest text
+  base08: "#f7768e" # red, critical
+  base09: "#ff9e64" # orange
+  base0A: "#e0af68" # yellow
+  base0B: "#9ece6a" # green
+  base0C: "#7dcfff" # aqua
+  base0D: "#7aa2f7" # blue, accent
+  base0E: "#bb9af7" # purple
+  base0F: "#db4b4b" # extra

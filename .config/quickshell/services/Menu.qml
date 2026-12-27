@@ -14,6 +14,7 @@ Singleton {
 
     function open(name: string): void {
         Launcher.close();
+        Themes.refresh();
         page = name;
         opened = true;
     }

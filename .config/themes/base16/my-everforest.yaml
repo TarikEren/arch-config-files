@@ -1,0 +1,22 @@
+# Files need a name that tinty does not have itself, hence "my-"
+system: "base16"
+name: "Everforest"
+author: "Based on Everforest by Sainnhe Park (https://github.com/sainnhe)"
+variant: "dark"
+palette:
+  base00: "#293136" # background
+  base01: "#3a464c" # lighter background
+  base02: "#4d5960" # selection, hover, borders
+  base03: "#859289" # muted text
+  base04: "#9da9a0" # secondary text
+  base05: "#d3c6aa" # main text
+  base06: "#ddd8be" # brighter text
+  base07: "#f3ead3" # brightest text
+  base08: "#e67e80" # red, critical
+  base09: "#e69875" # orange
+  base0A: "#dbbc7f" # yellow
+  base0B: "#a7c080" # green
+  base0C: "#83c092" # aqua
+  base0D: "#7fbbb3" # blue, accent
+  base0E: "#d699b6" # purple
+  base0F: "#9da9a0" # extra

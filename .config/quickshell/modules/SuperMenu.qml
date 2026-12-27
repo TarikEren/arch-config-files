@@ -23,6 +23,7 @@ Widgets.CenteredPopup {
             main: [
                 { icon: "\u{f0425}", text: "Power", page: "power" },
                 { icon: "\u{f21e}", text: "Health", page: "health" },
+                { icon: "\u{f03d8}", text: "Theme", page: "theme", note: Services.Themes.available ? "" : "Tinty not installed" },
                 { icon: "\u{f05a9}", text: "Wi-Fi", command: ["kitty", "sudo", "impala"], note: hasWifi ? "" : "No device" },
                 { icon: "\u{f00af}", text: "Bluetooth", command: ["kitty", "bluetui"], note: hasBluetooth ? "" : "Not available" }
             ],
@@ -40,7 +41,12 @@ Widgets.CenteredPopup {
                 { icon: "\u{f02d}", text: "Current Boot Errors", command: inTerminal("journalctl -p 3 -b") },
                 { icon: "\u{f071}", text: "Failed Services", command: inTerminal("systemctl --failed") },
                 { icon: "\u{f060}", text: "Back", page: "main" }
-            ]
+            ],
+            theme: Services.Themes.list.map(theme => ({
+                        icon: theme.id === Theme.scheme ? "\u{f012c}" : "",
+                        text: theme.name,
+                        command: ["tinty", "apply", theme.id]
+                    })).concat([{ icon: "\u{f060}", text: "Back", page: "main" }])
         })
     readonly property var items: pages[Services.Menu.page] ?? pages.main
     property int selected: 0

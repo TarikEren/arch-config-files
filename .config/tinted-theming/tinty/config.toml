@@ -1,0 +1,7 @@
+# Apply a theme:  tinty apply base16-my-everforest
+# Own themes are in ~/.config/themes/base16
+
+default-scheme = "base16-my-everforest"
+
+# Writes the colours for each app and reloads them
+hooks = ["~/.config/themes/apply.sh"]

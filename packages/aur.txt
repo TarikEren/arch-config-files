@@ -5,3 +5,6 @@ walker
 elephant
 elephant-desktopapplications
 elephant-menus
+
+# Themes
+tinty-git
