@@ -22,7 +22,7 @@ $REBOOT)
     reboot
     ;;
 $SLEEP)
-    systemctl hibernate
+    systemctl suspend
     ;;
 $LOCK)
     hyprlock

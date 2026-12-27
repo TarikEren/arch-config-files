@@ -10,10 +10,10 @@ HYPRLAND_RATIO=1.5
 
 if echo "$CONNECTED" | grep -q "HDMI-A-1"; then
     # External monitor is connected, disable laptop screen
-    hyprctl keyword monitor "eDP-1, disable"
+    hyprctl eval 'hl.monitor({ output = "eDP-1", disabled = true })'
 
     # Ensure external monitor is on
-    hyprctl keyword monitor "HDMI-A-1, preferred, auto, $HYPRLAND_RATIO"
+    hyprctl eval "hl.monitor({ output = \"HDMI-A-1\", mode = \"preferred\", position = \"auto\", scale = $HYPRLAND_RATIO })"
 else
     # External monitor disconnected, enable laptop screen
     hyprctl reload

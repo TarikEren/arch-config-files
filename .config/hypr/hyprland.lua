@@ -7,9 +7,17 @@ local lockMenu = "hyprlock"
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 
+-- Fallback for any monitor without its own rule
 hl.monitor({
 	output = "",
 	mode = "preferred",
+	position = "auto",
+	scale = "1.5",
+})
+
+hl.monitor({
+	output = "DP-1",
+	mode = "3840x2160@165",
 	position = "auto",
 	scale = "1.5",
 })
@@ -150,7 +158,7 @@ end)
 
 hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + C", hl.dsp.window.close())
-hl.bind("CTRL + ALT + delete", hl.dsp.exec_cmd("hyprctl dispatch exit"))
+hl.bind("CTRL + ALT + delete", hl.dsp.exit())
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen("toggle"))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + return", hl.dsp.exec_cmd(menu))
