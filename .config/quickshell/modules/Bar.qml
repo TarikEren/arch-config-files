@@ -29,6 +29,7 @@ PanelWindow {
 
         Widgets.MenuButton {}
         Workspaces {}
+        Widgets.MediaWidget {}
     }
 
     // Anchored to the bar, so the width of the other groups can't push it off-centre

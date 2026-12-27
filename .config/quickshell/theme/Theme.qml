@@ -25,6 +25,7 @@ Singleton {
     // Font. Icons come from the Nerd Font through font fallback
     readonly property string fontFamily: "Adwaita Sans"
     readonly property int fontSize: 12
+    readonly property int menuFontSize: 14
     readonly property int menuIconSize: 18
     readonly property int bellIconSize: 15
     readonly property int badgeFontSize: 9
@@ -35,4 +36,6 @@ Singleton {
     readonly property int padding: 6
     readonly property int spacing: 6
     readonly property int margin: 10
+    readonly property int menuWidth: 300
+    readonly property int menuRowHeight: 36
 }

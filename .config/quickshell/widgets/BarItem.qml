@@ -10,6 +10,7 @@ Rectangle {
     property alias text: label.text
     property alias textColor: label.color
     property alias textSize: label.font.pixelSize
+    property real maxTextWidth: Infinity
     property string tooltip: ""
     property bool interactive: false
     readonly property alias hovered: hover.hovered
@@ -18,13 +19,15 @@ Rectangle {
     signal rightClicked
     signal scrolled(int steps)
 
-    implicitWidth: label.implicitWidth + Theme.padding * 2
+    implicitWidth: label.width + Theme.padding * 2
     implicitHeight: Theme.itemHeight
     color: "transparent"
 
     Label {
         id: label
         anchors.centerIn: parent
+        width: Math.min(implicitWidth, root.maxTextWidth)
+        elide: Text.ElideRight
     }
 
     HoverHandler {

@@ -1,4 +1,8 @@
+singleton Brightness Brightness.qml
 singleton CPU CPU.qml
 singleton Disk Disk.qml
+singleton Media Media.qml
 singleton Memory Memory.qml
+singleton Menu Menu.qml
 singleton Notifications Notifications.qml
+singleton Screens Screens.qml

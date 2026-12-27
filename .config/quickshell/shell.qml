@@ -12,4 +12,7 @@ ShellRoot {
 
         Bar {}
     }
+
+    SuperMenu {}
+    OSD {}
 }

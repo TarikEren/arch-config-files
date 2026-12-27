@@ -172,7 +172,11 @@ hl.bind(mainMod .. " + L", hl.dsp.exec_cmd(lockMenu))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))
 hl.bind("CTRL + ALT + ESCAPE", hl.dsp.exec_cmd("kitty btop"))
-hl.bind(mainMod .. " + SHIFT + RETURN", hl.dsp.exec_cmd("~/.config/waybar/scripts/super_menu.sh"))
+-- Opens the walker version of the menu when quickshell isn't running
+hl.bind(
+	mainMod .. " + SHIFT + RETURN",
+	hl.dsp.exec_cmd("qs ipc call menu toggle || ~/.config/waybar/scripts/super_menu.sh")
+)
 hl.bind("PRINT", hl.dsp.exec_cmd("hyprshot -m output"))
 hl.bind(mainMod .. " + PRINT", hl.dsp.exec_cmd("hyprshot -m window"))
 hl.bind(mainMod .. " + SHIFT + PRINT", hl.dsp.exec_cmd("hyprshot -m region"))
