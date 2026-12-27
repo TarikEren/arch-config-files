@@ -105,6 +105,16 @@ reload kitty USR1
 } >"$OUT/btop.theme"
 reload btop USR2
 
+# Neovim. lua/config/theme.lua reads it at startup and on SIGUSR1
+{
+    printf 'return {\n  scheme = "%s",\n  variant = "%s",\n  palette = {\n' "$(tinty current)" "$TINTY_SCHEME_VARIANT"
+    for i in 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F; do
+        printf '    base%s = "#%s",\n' "$i" "$(base "$i")"
+    done
+    printf '  },\n}\n'
+} >"$OUT/nvim.lua"
+reload nvim USR1
+
 # Swaync. Imported by its style.css
 cat >"$OUT/swaync.css" <<EOF
 :root {
