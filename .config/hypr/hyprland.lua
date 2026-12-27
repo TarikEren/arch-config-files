@@ -2,8 +2,8 @@ local mainMod = "SUPER"
 -- Keep kitty's errors, it sometimes dies after suspend without leaving a trace
 local terminal = "sh -c 'exec kitty 2>>$HOME/.cache/kitty-errors.log'"
 local fileManager = "thunar"
--- Falls back to walker when quickshell isn't running
-local menu = "qs ipc call launcher toggle || walker"
+-- Falls back to walker when quickshell isn't running or doesn't answer
+local menu = "timeout 1 qs ipc call launcher toggle || walker"
 local lockMenu = "hyprlock"
 
 hl.env("XCURSOR_SIZE", "24")
@@ -154,7 +154,8 @@ hl.window_rule({
 })
 
 hl.on("hyprland.start", function()
-	hl.exec_cmd("waybar")
+	-- Quickshell, or waybar when that keeps failing
+	hl.exec_cmd("~/.config/hypr/scripts/bar.sh")
 	hl.exec_cmd("hyprpaper")
 	hl.exec_cmd("thunar --daemon")
 	hl.exec_cmd("systemctl --user start hyprpolkitagent")
@@ -173,10 +174,10 @@ hl.bind(mainMod .. " + L", hl.dsp.exec_cmd(lockMenu))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))
 hl.bind("CTRL + ALT + ESCAPE", hl.dsp.exec_cmd("kitty btop"))
--- Opens the walker version of the menu when quickshell isn't running
+-- Opens the walker version of the menu when quickshell isn't running or doesn't answer
 hl.bind(
 	mainMod .. " + SHIFT + RETURN",
-	hl.dsp.exec_cmd("qs ipc call menu toggle || ~/.config/waybar/scripts/super_menu.sh")
+	hl.dsp.exec_cmd("timeout 1 qs ipc call menu toggle || ~/.config/waybar/scripts/super_menu.sh")
 )
 hl.bind("PRINT", hl.dsp.exec_cmd("hyprshot -m output"))
 hl.bind(mainMod .. " + PRINT", hl.dsp.exec_cmd("hyprshot -m window"))
