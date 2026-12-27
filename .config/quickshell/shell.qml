@@ -14,5 +14,6 @@ ShellRoot {
     }
 
     SuperMenu {}
+    Launcher {}
     OSD {}
 }

@@ -2,7 +2,8 @@ local mainMod = "SUPER"
 -- Keep kitty's errors, it sometimes dies after suspend without leaving a trace
 local terminal = "sh -c 'exec kitty 2>>$HOME/.cache/kitty-errors.log'"
 local fileManager = "thunar"
-local menu = "walker"
+-- Falls back to walker when quickshell isn't running
+local menu = "qs ipc call launcher toggle || walker"
 local lockMenu = "hyprlock"
 
 hl.env("XCURSOR_SIZE", "24")

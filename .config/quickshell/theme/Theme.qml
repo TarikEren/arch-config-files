@@ -38,4 +38,5 @@ Singleton {
     readonly property int margin: 10
     readonly property int menuWidth: 300
     readonly property int menuRowHeight: 36
+    readonly property int launcherWidth: 480
 }

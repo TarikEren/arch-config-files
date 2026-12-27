@@ -12,7 +12,7 @@ import Quickshell.Bluetooth
 import Quickshell.Networking
 import Quickshell.Wayland
 
-PanelWindow {
+Widgets.CenteredPopup {
     id: root
 
     readonly property bool hasWifi: Networking.devices.values.some(d => d.type === DeviceType.Wifi)
@@ -69,32 +69,14 @@ PanelWindow {
     onVisibleChanged: selected = 0
 
     visible: Services.Menu.opened
-    screen: Services.Screens.focused
-    color: "transparent"
-    exclusionMode: ExclusionMode.Ignore
-    WlrLayershell.layer: WlrLayer.Overlay
-    WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
+    panelHeight: column.height + Theme.margin * 2
     WlrLayershell.namespace: "quickshell-menu"
+    onDismissed: Services.Menu.close()
 
-    // Covers the screen, so that a click outside of the menu closes it
-    anchors {
-        left: true
-        right: true
-        top: true
-        bottom: true
-    }
+    Column {
+        id: column
 
-    MouseArea {
-        anchors.fill: parent
-        onClicked: Services.Menu.close()
-    }
-
-    Rectangle {
-        anchors.centerIn: parent
-        width: Theme.menuWidth
-        height: column.height + Theme.margin * 2
-        color: Theme.bg
-        border.color: Theme.border
+        width: parent.width
         focus: true
 
         Keys.onPressed: event => {
@@ -125,71 +107,58 @@ PanelWindow {
             }
         }
 
-        // Clicks on the border shouldn't close the menu
-        MouseArea {
-            anchors.fill: parent
-        }
+        Repeater {
+            model: root.items
 
-        Column {
-            id: column
+            Rectangle {
+                id: row
 
-            x: Theme.margin
-            y: Theme.margin
-            width: parent.width - Theme.margin * 2
+                required property int index
+                required property var modelData
 
-            Repeater {
-                model: root.items
+                readonly property bool isSelected: index === root.selected
 
-                Rectangle {
-                    id: row
+                width: column.width
+                height: Theme.menuRowHeight
+                color: isSelected ? Theme.fg : "transparent"
 
-                    required property int index
-                    required property var modelData
+                Widgets.Label {
+                    id: icon
+                    x: Theme.margin
+                    width: 24
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: row.modelData.icon
+                    color: row.isSelected ? Theme.bg : Theme.fg
+                    opacity: name.opacity
+                    font.pixelSize: Theme.menuFontSize
+                }
 
-                    readonly property bool isSelected: index === root.selected
+                Widgets.Label {
+                    id: name
+                    anchors.left: icon.right
+                    anchors.leftMargin: Theme.spacing
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: row.modelData.text
+                    color: row.isSelected ? Theme.bg : Theme.fg
+                    opacity: row.modelData.note ? 0.5 : 1
+                    font.pixelSize: Theme.menuFontSize
+                }
 
-                    width: column.width
-                    height: Theme.menuRowHeight
-                    color: isSelected ? Theme.fg : "transparent"
+                Widgets.Label {
+                    anchors.right: parent.right
+                    anchors.rightMargin: Theme.margin
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: row.modelData.note ?? ""
+                    color: row.isSelected ? Theme.bg : Theme.muted
+                }
 
-                    Widgets.Label {
-                        id: icon
-                        x: Theme.margin
-                        width: 24
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: row.modelData.icon
-                        color: row.isSelected ? Theme.bg : Theme.fg
-                        opacity: name.opacity
-                        font.pixelSize: Theme.menuFontSize
-                    }
-
-                    Widgets.Label {
-                        id: name
-                        anchors.left: icon.right
-                        anchors.leftMargin: Theme.spacing
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: row.modelData.text
-                        color: row.isSelected ? Theme.bg : Theme.fg
-                        opacity: row.modelData.note ? 0.5 : 1
-                        font.pixelSize: Theme.menuFontSize
-                    }
-
-                    Widgets.Label {
-                        anchors.right: parent.right
-                        anchors.rightMargin: Theme.margin
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: row.modelData.note ?? ""
-                        color: row.isSelected ? Theme.bg : Theme.muted
-                    }
-
-                    MouseArea {
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        cursorShape: Qt.PointingHandCursor
-                        // Not onEntered: a menu opening under the mouse would lose its selection
-                        onPositionChanged: root.selected = row.index
-                        onClicked: root.choose(row.modelData)
-                    }
+                MouseArea {
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    // Not onEntered: a menu opening under the mouse would lose its selection
+                    onPositionChanged: root.selected = row.index
+                    onClicked: root.choose(row.modelData)
                 }
             }
         }

@@ -13,6 +13,7 @@ Singleton {
     property string page: "main"
 
     function open(name: string): void {
+        Launcher.close();
         page = name;
         opened = true;
     }
