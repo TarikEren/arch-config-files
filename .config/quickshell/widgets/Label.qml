@@ -7,5 +7,5 @@ Text {
     color: Theme.fg
     font.family: Theme.fontFamily
     font.pixelSize: Theme.fontSize
-    font.bold: true
+    font.bold: false
 }

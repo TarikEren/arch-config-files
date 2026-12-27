@@ -26,6 +26,8 @@ Singleton {
     readonly property string fontFamily: "Adwaita Sans"
     readonly property int fontSize: 12
     readonly property int menuIconSize: 18
+    readonly property int bellIconSize: 15
+    readonly property int badgeFontSize: 9
 
     // Sizes
     readonly property int barHeight: 39
